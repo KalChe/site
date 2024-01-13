@@ -1,0 +1,256 @@
+/* the one stylesheet of the site */
+:root {
+  color-scheme: light;
+  --ink: #1b1d22;
+  --soft: #62666f;
+  --rule: #dfe1e4;
+  --edge: #b6bac1;
+  --wash: #f5f6f7;
+  --page: #fff;
+  --link: #174ea6;
+  --error: #a4161a;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 118.75%;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* every page is one column */
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* site name on the left, pages on the right */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:first-child {
+  margin-right: auto;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a[aria-current]:not(:first-child) {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+a,
+.link {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+main {
+  margin-top: 1.25rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+section,
+footer {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+h1 {
+  margin-bottom: 1.1rem;
+  font-size: 2.4rem;
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.45rem;
+  font-weight: normal;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ol,
+ul {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  color: var(--soft);
+  font-size: 1.15rem;
+}
+
+
+figure,
+fieldset,
+.actions,
+.scroll {
+  margin: 1.25rem 0;
+  padding: 0;
+  border: 0;
+}
+
+footer,
+figcaption,
+.hint {
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+
+footer {
+  margin-top: 4rem;
+}
+
+.error {
+  color: var(--error);
+}
+
+/* monospace is for hashes and file names only */
+code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.8em;
+  overflow-wrap: anywhere;
+}
+
+button,
+.button,
+::file-selector-button {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+::file-selector-button:hover,
+.button,
+[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.button:hover {
+  background: var(--link);
+  border-color: var(--link);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+::file-selector-button {
+  margin-right: 0.75rem;
+}
+
+.link,
+.link:hover {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-align: left;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+textarea {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
+
+[type='file'] {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+[type='text'],
+[type='email'],
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.3rem 0 0.9rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  accent-color: var(--ink);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 30rem) {
+  nav a:first-child {
+    flex-basis: 100%;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  main {
+    padding-top: 2rem;
+  }
+
+  .results dl {
+    clear: left;
+  }
+}
