@@ -1,0 +1,22 @@
+name = "neuralgraph-backend"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# Worker route for your custom domain.
+# This must sit above the tables below, or TOML attaches it to the last table.
+routes = ["api.neuraltools.org/*"]
+
+# KV Namespace for stats and metadata
+[[kv_namespaces]]
+binding = "NEURO_KV"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# R2 Bucket for model weights
+[[r2_buckets]]
+binding = "MODEL_BUCKET"
+bucket_name = "neuro-weights"
+
+[vars]
+ENVIRONMENT = "production"
+MAX_DOWNLOADS_PER_IP = "1000"
+MAX_FEEDBACK_PER_IP = "5"
