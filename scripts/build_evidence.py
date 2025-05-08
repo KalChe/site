@@ -96,3 +96,128 @@ def neuralgraph(weights: Path, evaluation: Path, released: Path) -> dict:
         "found_without_copies": no_copies["tp"],
         "sensitivity_without_copies": no_copies["sensitivity"],
     }
+
+
+def validation_log(log: Path) -> tuple[dict[int, float], int]:
+    lines = log.read_text(encoding="utf-8").splitlines()
+    accuracy: dict[int, float] = {}
+    best_line = 0
+
+    for number, line in enumerate(lines):
+        match = EPOCH_LINE.match(line)
+        if not match:
+            continue
+
+        epoch, value = int(match.group(1)), float(match.group(2))
+        if accuracy.get(epoch, value) != value:
+            raise SystemExit(f"epoch {epoch} is logged twice with different values")
+        if value > max(accuracy.values(), default=0.0):
+            best_line = number
+        accuracy[epoch] = value
+
+    # the confusion matrix is the three rows after its heading
+    heading = lines.index("Confusion Matrix:", best_line)
+    rows = " ".join(lines[heading + 1 : heading + 4])
+    slices = sum(int(cell) for cell in re.findall(r"\d+", rows))
+    return accuracy, slices
+
+
+def braingate(weights: Path, log: Path, evaluation: Path) -> dict:
+    state = torch.load(weights, map_location="cpu", weights_only=True)
+    accuracy, slices = validation_log(log)
+    best_epoch = max(accuracy, key=lambda epoch: accuracy[epoch])
+
+    # the same weights scored again, see evaluate.py in mri-model
+    measured = json.loads(evaluation.read_text(encoding="utf-8"))
+    if measured["run"]["weights_sha256"] != source(weights)["sha256"]:
+        raise SystemExit(f"{evaluation.name} was measured on other weights")
+
+    return {
+        "sources": [source(weights), source(log), source(evaluation)],
+        "tensor_groups": sorted({key.split(".")[0] for key in state}),
+        "classes": class_count(state),
+        "parameters": learned_parameters(state),
+        "epochs_logged": len(accuracy),
+        "best_epoch": best_epoch,
+        "best_validation_accuracy": accuracy[best_epoch],
+        "validation_slices": slices,
+        "sample_slices": measured["sample"]["n"],
+        "accuracy_one_image": measured["onnx_one_image_per_run"]["accuracy"],
+        "accuracy_in_batches": measured["batches_of_16"]["accuracy"],
+    }
+
+
+def echonet(weights: Path) -> dict:
+    checkpoint = torch.load(weights, map_location="cpu", weights_only=True)
+    state = checkpoint["model_state_dict"]
+    config = checkpoint["config"]
+
+    prefix = "transformer.transformer.layers."
+    layers = {
+        key[len(prefix) :].split(".")[0] for key in state if key.startswith(prefix)
+    }
+
+    # the smallest test set that can give exactly this accuracy
+    accuracy = checkpoint["test_acc"]
+    fraction = Fraction(accuracy).limit_denominator(1000)
+    pair = [fraction.numerator, fraction.denominator]
+    exact = pair[0] / pair[1] == accuracy
+
+    return {
+        "sources": [source(weights)],
+        "tensor_groups": sorted({key.split(".")[0] for key in state}),
+        "classes": class_count(state),
+        "parameters": learned_parameters(state),
+        "transformer_layers": len(layers),
+        "sample_rate_hz": config["sample_rate"],
+        "clip_seconds": config["duration"],
+        "epoch": checkpoint["epoch"],
+        "test_accuracy": accuracy,
+        "test_accuracy_fraction": pair if exact else None,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--weights-dir", type=Path, default=SITE / "backend/static")
+    parser.add_argument(
+        "--seizure-eval",
+        type=Path,
+        default=WORKSPACE / "seizure-model/outputs/evaluation_results.json",
+    )
+    parser.add_argument(
+        "--seizure-released",
+        type=Path,
+        default=WORKSPACE / "seizure-model/outputs/released_eval.json",
+    )
+    parser.add_argument(
+        "--mri-log", type=Path, default=WORKSPACE / "mri-model/datalog.txt"
+    )
+    parser.add_argument(
+        "--mri-eval",
+        type=Path,
+        default=WORKSPACE / "mri-model/results/raw/evaluation.json",
+    )
+    parser.add_argument("--out", type=Path, default=SITE / "frontend/src/evidence.json")
+    args = parser.parse_args()
+
+    weights = args.weights_dir
+    evidence = {
+        "neuralgraph": neuralgraph(
+            weights / "neuralgraph_weights_v1.0.pt",
+            args.seizure_eval,
+            args.seizure_released,
+        ),
+        "braingate": braingate(
+            weights / "braingate_weights_v1.0.pt", args.mri_log, args.mri_eval
+        ),
+        "echonet": echonet(weights / "echonet_weights_v1.0.pt"),
+    }
+
+    text = json.dumps(evidence, indent=2) + "\n"
+    args.out.write_text(text, encoding="utf-8", newline="\n")
+    print(args.out)
+
+
+if __name__ == "__main__":
+    main()

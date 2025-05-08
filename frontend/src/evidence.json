@@ -1,0 +1,108 @@
+{
+  "neuralgraph": {
+    "sources": [
+      {
+        "file": "site/backend/static/neuralgraph_weights_v1.0.pt",
+        "sha256": "3c9534bef5cbdcdb67874fc6a4d7ca351f56fcd7c22a5418e4230f50b01a6099"
+      },
+      {
+        "file": "seizure-model/outputs/evaluation_results.json",
+        "sha256": "191280389df7829112ff692ea0445522291f4db9af06d7494b0b5bf01df7ac43"
+      },
+      {
+        "file": "seizure-model/outputs/released_eval.json",
+        "sha256": "95e7b119a2c963694f794813834482259a57ead23d5204873760f3007ff8ef25"
+      }
+    ],
+    "tensor_groups": [
+      "classifier",
+      "cnn_encoder"
+    ],
+    "use_graph": false,
+    "pieces": 22,
+    "piece_length": 1675,
+    "row_values": 36864,
+    "file_segments": 18,
+    "segment_length": 2048,
+    "classes": 2,
+    "parameters": 115234,
+    "epoch": 13,
+    "threshold": 0.3,
+    "accuracy": 0.9074321317311972,
+    "sensitivity": 0.9024390243902439,
+    "specificity": 0.9081632653061225,
+    "precision": 0.5899772209567198,
+    "auc_roc": 0.962523999146697,
+    "test_windows": 2247,
+    "seizure_windows": 287,
+    "test_copies": 243,
+    "seizure_copies": 212,
+    "seizure_windows_without_copies": 75,
+    "found_without_copies": 52,
+    "sensitivity_without_copies": 0.6933333333333334
+  },
+  "braingate": {
+    "sources": [
+      {
+        "file": "site/backend/static/braingate_weights_v1.0.pt",
+        "sha256": "c29bf8600891a38961bea8b707003f8e9c580fc4d5427c48e9181a7c89acecff"
+      },
+      {
+        "file": "mri-model/datalog.txt",
+        "sha256": "55afc2628fd7ebb0ee7ee4a7710669dfe59c8bd56dbfebec62ba7ff17126a8ea"
+      },
+      {
+        "file": "mri-model/results/raw/evaluation.json",
+        "sha256": "3dcf0ec2db40807ca860e3c0c6033ec69951d7adcee9bb02bea493129e530cab"
+      }
+    ],
+    "tensor_groups": [
+      "classifier",
+      "gat1",
+      "gat2",
+      "gat3",
+      "gn1",
+      "gn2",
+      "gn3",
+      "res_proj"
+    ],
+    "classes": 3,
+    "parameters": 215683,
+    "epochs_logged": 93,
+    "best_epoch": 93,
+    "best_validation_accuracy": 0.9388,
+    "validation_slices": 30819,
+    "sample_slices": 4500,
+    "accuracy_one_image": 0.8553333333333333,
+    "accuracy_in_batches": 0.9486666666666667
+  },
+  "echonet": {
+    "sources": [
+      {
+        "file": "site/backend/static/echonet_weights_v1.0.pt",
+        "sha256": "7bf343c8b460065848e163505372728867e0802490098e493fe27de7cfd43e7e"
+      }
+    ],
+    "tensor_groups": [
+      "classifier",
+      "cnn_layers",
+      "cnn_to_transformer",
+      "contrastive_head",
+      "gender_adversarial",
+      "mel_transform",
+      "se_layers",
+      "transformer"
+    ],
+    "classes": 2,
+    "parameters": 4765762,
+    "transformer_layers": 4,
+    "sample_rate_hz": 16000,
+    "clip_seconds": 5.0,
+    "epoch": 109,
+    "test_accuracy": 0.8235294117647058,
+    "test_accuracy_fraction": [
+      14,
+      17
+    ]
+  }
+}
