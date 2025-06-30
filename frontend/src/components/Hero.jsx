@@ -13,7 +13,7 @@ const Hero = () => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <span className="inline-block py-1 px-3 rounded-full bg-secondary/5 text-secondary text-sm font-medium tracking-wide mb-6">
-            Open Source Medical Intelligence
+            Research models, free to download
           </span>
           <h1 className="text-5xl lg:text-7xl font-serif font-medium leading-[1.1] mb-6 text-primary">
             Accessibility for <br />
@@ -28,8 +28,9 @@ const Hero = () => {
           transition={{ delay: 0.3, duration: 0.8 }}
           className="text-xl text-secondary/80 max-w-lg leading-relaxed font-light"
         >
-          Translating the geometry of artificial intelligence errors into the detection of
-          biological crises.
+          Three research models for MRI slices, EEG windows and voice clips. Each model page lists
+          what was released, what it was tested on and what it cannot do. Research use only. Not for
+          diagnosis.
         </motion.p>
 
         <motion.div
@@ -42,14 +43,14 @@ const Hero = () => {
             to="/braingate"
             className="bg-primary text-white rounded-full px-8 py-4 font-medium hover:bg-black transition-all hover:shadow-lift flex items-center gap-2 group"
           >
-            Begin Analysis
+            View BrainGate
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
             to="/research"
             className="bg-white text-primary border border-primary/10 rounded-full px-8 py-4 font-medium hover:bg-gray-50 transition-colors hover:shadow-soft"
           >
-            View Research
+            Research (work in progress)
           </Link>
         </motion.div>
       </div>
@@ -61,19 +62,16 @@ const Hero = () => {
           transition={{ duration: 1 }}
           className="relative w-full h-full"
         >
-          {/* Neural Network Visualization */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative w-96 h-96">
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-secondary/5 rounded-full animate-pulse blur-3xl" />
 
-              {/* Central Hub */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white rounded-full shadow-2xl border border-secondary/10 z-20 flex items-center justify-center">
                 <div className="w-24 h-24 rounded-full border border-secondary/20 flex items-center justify-center">
                   <div className="w-2 h-2 bg-primary rounded-full animate-ping" />
                 </div>
               </div>
 
-              {/* Satellite Nodes */}
               {[...Array(6)].map((_, i) => (
                 <motion.div
                   key={i}
@@ -92,7 +90,6 @@ const Hero = () => {
                 </motion.div>
               ))}
 
-              {/* Connecting Lines (Simulated via SVG) */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none -z-10 animate-spin-slow"
                 style={{ animationDuration: '60s' }}

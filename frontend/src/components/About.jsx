@@ -12,29 +12,28 @@ const About = () => {
             viewport={{ once: true }}
           >
             <span className="text-sm font-bold tracking-widest uppercase text-secondary/60 mb-4 block">
-              Our Philosophy
+              About
             </span>
             <h2 className="text-4xl md:text-5xl font-serif text-primary mb-8 leading-tight">
-              Mapping the <br />
-              <span className="italic text-secondary">Invisible Geometry.</span>
+              What this site <br />
+              <span className="italic text-secondary">is and is not.</span>
             </h2>
           </motion.div>
 
           <div className="space-y-6 text-lg text-secondary/80 font-sans leading-relaxed">
             <p>
-              Just as LLM failures stem from "trajectory trapping" in high-dimensional latent space,
-              biological crises manifest as specific topological signatures that can be mapped,
-              predicted, and understood.
+              Neural Tools is a site for three research models: BrainGate for MRI slices,
+              NeuralGraph for EEG windows and EchoNet for voice clips. The weights are free to
+              download. Each model page lists what was released, what it was tested on and what it
+              cannot do.
             </p>
             <blockquote className="border-l-2 border-primary pl-6 py-2 mt-8 text-primary font-serif italic text-xl">
-              "Democratizing neurological diagnostics by making the geometry of the brain visible to
-              code."
+              Research use only. Not for diagnosis.
             </blockquote>
           </div>
         </div>
 
         <div className="relative h-full min-h-[400px] flex items-center justify-center">
-          {/* Abstract Visual Representation */}
           <div className="relative w-64 h-64 border border-primary/20 rounded-full flex items-center justify-center animate-float">
             <div className="absolute inset-0 border border-secondary/10 rounded-full scale-150" />
             <div className="absolute inset-0 border border-secondary/5 rounded-full scale-[2]" />

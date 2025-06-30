@@ -1,27 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Check, ArrowLeft, X, Users, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import API_BASE_URL from '../config';
+import { loadManifest } from '../run/models';
 
-const ModelPage = ({ title, description, techSpecs, modelId, visual, themeColor = '#1A1A1A' }) => {
-  const [downloads, setDownloads] = useState(0);
+// children builds the paragraph from the model's manifest
+const ModelPage = ({ title, modelId, codeUrl, children }) => {
+  const [manifest, setManifest] = useState(null);
   const [hasDownloaded, setHasDownloaded] = useState(false);
-  const [showModal, setShowModal] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
     useCase: '',
   });
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/stats/${modelId}`)
-      .then((res) => res.json())
-      .then((data) => setDownloads(data?.downloads || 0))
-      .catch((err) => {
-        console.error(err);
-        setDownloads(0);
-      });
+    loadManifest(modelId).then(setManifest);
+  }, [modelId]);
 
+  useEffect(() => {
     if (localStorage.getItem(`download_${modelId}`)) {
       setHasDownloaded(true);
     }
@@ -29,7 +25,7 @@ const ModelPage = ({ title, description, techSpecs, modelId, visual, themeColor 
 
   const handleDownloadClick = () => {
     if (hasDownloaded) return;
-    setShowModal(true);
+    setShowForm(true);
   };
 
   const handleSubmit = async (e) => {
@@ -54,8 +50,7 @@ const ModelPage = ({ title, description, techSpecs, modelId, visual, themeColor 
       if (res.ok) {
         setHasDownloaded(true);
         localStorage.setItem(`download_${modelId}`, 'true');
-        setDownloads((prev) => prev + 1);
-        setShowModal(false);
+        setShowForm(false);
 
         const downloadUrl = `${API_BASE_URL}${data.download_url}`;
         const link = document.createElement('a');
@@ -77,133 +72,48 @@ const ModelPage = ({ title, description, techSpecs, modelId, visual, themeColor 
     }
   };
 
+  const field = (name) => ({
+    id: `download-${name}`,
+    required: true,
+    value: formData[name],
+    onChange: (e) => setFormData({ ...formData, [name]: e.target.value }),
+  });
+
   return (
     <>
-      <div className="min-h-screen pt-32 px-6 pb-24">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-secondary hover:text-primary mb-12 transition-colors font-medium"
-        >
-          <ArrowLeft size={16} /> Back to Suite
-        </Link>
+      <h1>{title}</h1>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-          {/* Left Content */}
-          <div className="flex flex-col h-full">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-10"
-            >
-              <h1 className="text-5xl md:text-7xl font-serif font-medium mb-8 text-primary leading-tight">
-                {title}
-              </h1>
-              <div
-                className="text-lg md:text-xl leading-relaxed text-secondary border-l-2 pl-6"
-                style={{ borderColor: themeColor }}
-              >
-                {description}
-              </div>
-            </motion.div>
+      {manifest && <p>{children(manifest)}</p>}
 
-            <div className="prose prose-lg text-secondary/80 font-light leading-relaxed mb-12">
-              {/* Tech Specs Renderer - Assuming it contains <p> and <ul> */}
-              {techSpecs}
-            </div>
-
-            <div className="mt-auto pt-8 border-t border-secondary/10">
-              <div className="flex flex-col sm:flex-row gap-6 items-center">
-                <button
-                  onClick={handleDownloadClick}
-                  disabled={hasDownloaded}
-                  className={`
-                    w-full sm:w-auto py-4 px-8 rounded-full transition-all flex items-center justify-center gap-3 font-medium text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-1
-                    ${hasDownloaded ? 'bg-secondary cursor-default' : 'bg-primary hover:bg-black'}
-                  `}
-                >
-                  {hasDownloaded ? <Check size={20} /> : <Download size={20} />}
-                  {hasDownloaded ? 'Access Granted' : 'Download Suite'}
-                </button>
-
-                <div className="flex items-center gap-3 text-sm text-secondary/60">
-                  <span>Joined by {(downloads || 0).toLocaleString()}+ researchers worldwide</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Visual */}
-          <div className="relative aspect-square lg:h-[600px] rounded-3xl bg-surface shadow-soft border border-secondary/5 overflow-hidden flex items-center justify-center p-8">
-            {/* Visual Container */}
-            <div className="relative w-full h-full rounded-2xl overflow-hidden bg-background/50 border border-secondary/5">
-              {visual}
-            </div>
-          </div>
-        </div>
+      <div className="actions">
+        <button type="button" onClick={handleDownloadClick} disabled={hasDownloaded}>
+          {hasDownloaded ? 'Downloaded' : 'Download weights (.pt)'}
+        </button>
+        <Link to={`/run?model=${modelId}`}>Run in your browser</Link>
+        {codeUrl && <a href={codeUrl}>Code</a>}
       </div>
 
-      {/* Download Modal */}
-      <AnimatePresence>
-        {showModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/20 backdrop-blur-sm p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-surface rounded-2xl shadow-2xl p-8 md:p-12 max-w-lg w-full relative"
-            >
-              <button
-                onClick={() => setShowModal(false)}
-                className="absolute top-6 right-6 text-secondary/40 hover:text-primary transition-colors bg-secondary/5 p-2 rounded-full"
-              >
-                <X size={20} />
+      {showForm && (
+        <section aria-labelledby="download-form">
+          <h2 id="download-form">Download {title} weights</h2>
+          <p>Fill in the form to download the .pt file.</p>
+
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="download-email">Email</label>
+            <input type="email" autoFocus {...field('email')} />
+
+            <label htmlFor="download-useCase">Intended use</label>
+            <textarea rows={3} {...field('useCase')} />
+
+            <div className="actions">
+              <button type="submit">Download weights</button>
+              <button type="button" onClick={() => setShowForm(false)}>
+                Cancel
               </button>
-
-              <h2 className="text-3xl font-serif font-medium mb-2 text-primary">Begin Analysis</h2>
-              <p className="text-secondary/70 mb-8">
-                Please provide your research details to access the {title} model weights.
-              </p>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-secondary/60">
-                    Academic Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-background border border-secondary/10 rounded-lg px-4 py-3 text-primary focus:border-primary/20 outline-none transition-colors"
-                    placeholder="name@institution.edu"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-secondary/60">
-                    Research Intent
-                  </label>
-                  <textarea
-                    required
-                    value={formData.useCase}
-                    onChange={(e) => setFormData({ ...formData, useCase: e.target.value })}
-                    className="w-full bg-background border border-secondary/10 rounded-lg px-4 py-3 text-primary focus:border-primary/20 outline-none transition-colors resize-none mb-2"
-                    rows={3}
-                    placeholder="Briefly describe how you intend to use this model..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-4 bg-primary text-white rounded-xl font-medium hover:bg-black transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-                >
-                  Confirm & Download
-                </button>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+            </div>
+          </form>
+        </section>
+      )}
     </>
   );
 };

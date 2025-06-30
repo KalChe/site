@@ -231,6 +231,13 @@ progress {
   accent-color: var(--ink);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
 svg {
   display: block;
   width: 100%;

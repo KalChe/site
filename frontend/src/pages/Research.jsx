@@ -13,18 +13,14 @@ const Research = () => {
           Library
         </span>
         <h1 className="text-5xl md:text-7xl font-serif font-medium mb-8 text-primary">
-          Research & <br /> <span className="text-secondary italic">Publications</span>
+          Research and <br /> <span className="text-secondary italic">publications</span>
         </h1>
         <p className="text-xl text-secondary/70 leading-relaxed mb-12">
-          Technical methodology, validation, and whitepapers acting as the foundation for the Neural
-          Tools suite.
+          Method notes and papers for the three models will be listed here.
         </p>
 
         <div className="p-12 border border-dashed border-secondary/20 rounded-2xl bg-secondary/5">
-          <p className="text-secondary font-medium">Coming Soon</p>
-          <p className="text-sm text-secondary/50 mt-2">
-            The repository is currently being indexed.
-          </p>
+          <p className="text-secondary font-medium">Work in progress</p>
         </div>
       </motion.div>
     </div>

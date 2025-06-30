@@ -5,8 +5,9 @@ import { ArrowRight, Brain, Activity, Mic } from 'lucide-react';
 import FeedbackModal from '../components/FeedbackModal';
 import Hero from '../components/Hero';
 import About from '../components/About';
-import API_BASE_URL from '../config';
 import DownloadSection from '../components/DownloadSection';
+import { SHOW_DOWNLOAD_COUNTS } from '../config';
+import { fetchStats, totalRequests } from '../stats';
 
 const ModelCard = ({ title, desc, path, delay, icon: Icon, theme }) => (
   <Link to={path} className="block h-full group">
@@ -25,31 +26,18 @@ const ModelCard = ({ title, desc, path, delay, icon: Icon, theme }) => (
         <p className="text-secondary/80 text-sm leading-relaxed mb-8">{desc}</p>
       </div>
       <div className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-all group-hover:gap-3">
-        <span>Explore Model</span> <ArrowRight size={16} className={`text-${theme}`} />
+        <span>Open the model page</span> <ArrowRight size={16} className={`text-${theme}`} />
       </div>
     </motion.div>
   </Link>
 );
 
 const Home = () => {
-  const [totalDownloads, setTotalDownloads] = useState(0);
+  const [requests, setRequests] = useState(0);
   const [showFeedback, setShowFeedback] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/stats`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (!data) {
-          setTotalDownloads(0);
-          return;
-        }
-        const total = (data.braingate || 0) + (data.echonet || 0) + (data.neuralgraph || 0);
-        setTotalDownloads(total);
-      })
-      .catch((err) => {
-        console.error(err);
-        setTotalDownloads(0);
-      });
+    fetchStats('/stats').then((stats) => setRequests(totalRequests(stats)));
   }, []);
 
   return (
@@ -59,7 +47,7 @@ const Home = () => {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         <ModelCard
           title="BrainGate"
-          desc="Alzheimers detection via Graph Attention Transformers on MRI scans."
+          desc="Sorts single MRI slices into AD, MCI or CN with a graph attention network."
           path="/braingate"
           delay={0.2}
           icon={Brain}
@@ -67,7 +55,7 @@ const Home = () => {
         />
         <ModelCard
           title="EchoNet"
-          desc="Voice-based fatigue detection using contrastive learning & transformers."
+          desc="Voice fatigue classifier, a multi-scale CNN with a transformer. Work in progress."
           path="/echonet"
           delay={0.4}
           icon={Mic}
@@ -75,7 +63,7 @@ const Home = () => {
         />
         <ModelCard
           title="NeuralGraph"
-          desc="Seizure detection using GNNs and RL personalization."
+          desc="Seizure detection on EEG windows with a 1D convolutional network."
           path="/neuralgraph"
           delay={0.6}
           icon={Activity}
@@ -88,18 +76,22 @@ const Home = () => {
       <DownloadSection />
 
       <section className="text-center pt-16 border-t border-secondary/10">
-        <div className="text-secondary/60 font-sans font-medium text-sm mb-4 tracking-wide">
-          Joined by global researchers
-        </div>
-        <div className="text-5xl md:text-6xl font-serif font-medium text-primary mb-12">
-          {(totalDownloads || 0).toLocaleString()}
-        </div>
+        {SHOW_DOWNLOAD_COUNTS && (
+          <>
+            <div className="text-secondary/60 font-sans font-medium text-sm mb-4 tracking-wide">
+              Download requests
+            </div>
+            <div className="text-5xl md:text-6xl font-serif font-medium text-primary mb-12">
+              {requests.toLocaleString()}
+            </div>
+          </>
+        )}
 
         <button
           onClick={() => setShowFeedback(true)}
           className="bg-primary text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-black transition-all hover:shadow-lg"
         >
-          Submit Feedback
+          Send feedback
         </button>
       </section>
 
