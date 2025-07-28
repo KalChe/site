@@ -10,7 +10,10 @@ __pycache__/
 *.so
 .Python
 venv/
+.venv/
 env/
+.pytest_cache/
+.ruff_cache/
 
 # IDE
 .vscode/
@@ -33,3 +36,6 @@ npm-debug.log*
 # Wrangler
 .wrangler/
 .dev.vars
+
+# onnxruntime files copied from node_modules by frontend/scripts/copy-ort.mjs
+frontend/public/ort/
