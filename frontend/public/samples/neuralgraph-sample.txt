@@ -1,0 +1,22 @@
+neuralgraph-sample.csv holds 34 real EEG windows: 10 without a seizure, 14 from
+one seizure, then 10 without. The last column is 1 for a seizure window. They
+are rows 5865 to 5898 (counting from 0) of the CSV the model was trained and
+tested on, in the order of that file.
+
+The recording comes from the CHB-MIT Scalp EEG Database 1.0.0 on PhysioNet,
+https://physionet.org/content/chbmit/1.0.0/ (doi 10.13026/C2K01R), made
+available under the Open Data Commons Attribution License v1.0,
+https://opendatacommons.org/licenses/by/1-0/. The subjects are de-identified.
+
+The windows were cut and scaled by Subir Biswas for the Kaggle dataset
+https://www.kaggle.com/datasets/subirbiswas19/eeg-dataset. The values here are
+unchanged from that file.
+
+The 14 seizure windows follow each other in time, each sharing half of its
+samples with the next. The file does not say which recording a row is from, so
+the windows before and after may not be from the same minutes.
+
+These rows were picked because they make a clear example. The model calls all
+34 right, but 29 of them, with all 14 seizure windows, are also in its training
+data. This says nothing about accuracy on new recordings. Research use only.
+Not for diagnosis.

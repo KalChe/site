@@ -1,0 +1,186 @@
+{
+  "id": "neuralgraph",
+  "name": "NeuralGraph",
+  "version": "1.0",
+  "task": "Gives each window of scaled EEG values in a CSV a probability of seizure.",
+  "kind": "eeg-csv",
+  "file": "neuralgraph.onnx",
+  "bytes": 466589,
+  "sha256": "177a5090626cfe003697240d54c5e86f82435069fe1141aae35b00fad68f1657",
+  "exported_from": {
+    "file": "checkpoints/best_model - Copy.pt",
+    "sha256": "3c9534bef5cbdcdb67874fc6a4d7ca351f56fcd7c22a5418e4230f50b01a6099",
+    "released_as": "neuralgraph_weights_v1.0.pt"
+  },
+  "exported_with": {
+    "torch": "2.16.0+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  },
+  "opset": 17,
+  "input": {
+    "name": "rows",
+    "shape": [
+      "batch",
+      36864
+    ],
+    "dtype": "float32",
+    "layout": "One CSV row per window, values in file order. The graph cuts and scales the row itself."
+  },
+  "output": {
+    "name": "probabilities",
+    "shape": [
+      "batch",
+      2
+    ],
+    "dtype": "float32",
+    "meaning": "Softmax probabilities in the order of classes. A window is called seizure when the second value is at or above the threshold."
+  },
+  "classes": [
+    "non-seizure",
+    "seizure"
+  ],
+  "threshold": 0.3,
+  "preprocessing": {
+    "in_browser": {
+      "encoding": "utf-8",
+      "strip_bom": true,
+      "line_split": "\n",
+      "trim_fields": true,
+      "skip_blank_lines": true,
+      "delimiter": ",",
+      "quotes": "not supported",
+      "number_pattern": "^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$",
+      "header": "Optional. The first line that is not blank is a header when its first field does not match number_pattern.",
+      "feature_columns": 36864,
+      "label_column": {
+        "present_when_columns": 36865,
+        "position": "last",
+        "name_in_training_file": "target",
+        "values": [
+          0,
+          1
+        ],
+        "used_by_model": false
+      },
+      "reject": [
+        "a row with any other number of columns",
+        "a field that does not match number_pattern",
+        "a value that is not finite as float32",
+        "a file with no data rows"
+      ],
+      "tensor": "Float32Array, one row after another",
+      "batch_rows": 32
+    },
+    "in_graph": {
+      "used_values": 36850,
+      "dropped_values_at_row_end": 14,
+      "pieces": 22,
+      "piece_length": 1675,
+      "scaling": "Each piece has its mean subtracted and is divided by its population standard deviation plus std_epsilon.",
+      "std_epsilon": 1e-08
+    },
+    "file_layout": {
+      "segments": 18,
+      "segment_length": 2048,
+      "how": "Mean absolute step between neighboring values over all rows. A jump is a step above 3.0 times the median step."
+    }
+  },
+  "data_format": "A CSV file with one window per line. Each line has 36,864 numbers separated by commas. A header line and a last column holding a 0 or 1 label are both optional. The label is shown beside the result and never reaches the model.",
+  "sample": {
+    "file": "samples/neuralgraph-sample.csv",
+    "synthetic": false,
+    "source": {
+      "what": "34 real EEG windows with a seizure in the middle, most of them also in the training data",
+      "name": "the CHB-MIT Scalp EEG Database",
+      "url": "https://physionet.org/content/chbmit/1.0.0/"
+    },
+    "note": "34 real windows, 14 of them from one seizure, from the CHB-MIT Scalp EEG Database on PhysioNet (Open Data Commons Attribution License v1.0). They were picked as a clear example. 29 of them, with all 14 seizure windows, are also in the training data."
+  },
+  "training_data": {
+    "file": "mit-chb-subset/EEG_Scaled_data.csv",
+    "url": "https://physionet.org/content/chbmit/1.0.0/",
+    "rows": 11233,
+    "seizure_rows": 1434,
+    "source": "Downloaded from Kaggle on 2025-12-31 as archive.zip (dataset id 6283490, read from the download record of the zip)."
+  },
+  "parity": {
+    "cases": 25,
+    "files": 20,
+    "max_abs_diff": 1.4901161193847656e-07,
+    "tolerance": 0.0001,
+    "compared": "ONNX Runtime against PyTorch on the synthetic fixtures",
+    "real_rows": {
+      "cases": 11233,
+      "max_abs_diff": 5.364418029785156e-07,
+      "max_abs_diff_to_training_code": 5.066394805908203e-07,
+      "script": "seizure-model/evaluate_released.py"
+    }
+  },
+  "evaluation": [
+    {
+      "name": "Random split over windows",
+      "split": "20% of the windows, drawn at random with the same share of seizure windows on both sides (train.py, seed 42). Windows from one recording can sit on both sides. Epoch 13 was saved because it scored best on this same test split, and the threshold search in train.py, run on this split, lands on 0.3.",
+      "script": "seizure-model/evaluate_released.py",
+      "n": 2247,
+      "seizure_windows": 287,
+      "non_seizure_windows": 1960,
+      "threshold": 0.3,
+      "accuracy": 0.9074321317311972,
+      "sensitivity": 0.9024390243902439,
+      "specificity": 0.9081632653061225,
+      "precision": 0.5899772209567198,
+      "auc_roc": 0.9625168882884164,
+      "tp": 259,
+      "tn": 1780,
+      "fp": 180,
+      "fn": 28
+    },
+    {
+      "name": "Same test split, without exact copies of training windows",
+      "split": "The 243 test windows whose bytes also appear in the training split are left out.",
+      "script": "seizure-model/evaluate_released.py",
+      "n": 2004,
+      "seizure_windows": 75,
+      "non_seizure_windows": 1929,
+      "threshold": 0.3,
+      "accuracy": 0.9006986027944112,
+      "sensitivity": 0.6933333333333334,
+      "specificity": 0.9087610160705029,
+      "precision": 0.22807017543859648,
+      "auc_roc": 0.9081112839122171,
+      "tp": 52,
+      "tn": 1753,
+      "fp": 176,
+      "fn": 23
+    },
+    {
+      "name": "Same test split, windows with no relative in training",
+      "split": "Test windows are left out when they are an exact copy of a training window or share half of their samples with one.",
+      "script": "seizure-model/evaluate_released.py",
+      "n": 1832,
+      "seizure_windows": 1,
+      "non_seizure_windows": 1831,
+      "threshold": 0.3,
+      "accuracy": 0.9093886462882096,
+      "sensitivity": null,
+      "specificity": 0.9093391589295466,
+      "precision": null,
+      "auc_roc": null,
+      "tp": 1,
+      "tn": 1665,
+      "fp": 166,
+      "fn": 0
+    }
+  ],
+  "limits": [
+    "Research use only. Not for diagnosis.",
+    "It labels a window as seizure or non-seizure.",
+    "It only reads the layout of its training file: 36,864 numbers per window, already scaled. How that file was filtered and scaled from raw recordings is not in the repo, so a raw EDF file cannot be used.",
+    "The training code cuts each row into 22 pieces of 1,675 values. The file itself shows a jump every 2,048 values, which is 18 segments. The 22 pieces are not EEG channels.",
+    "The training file has no patient or recording column, so there is no patient-level test.",
+    "877 of the 11,233 rows repeat an earlier row exactly. 212 of the 287 seizure windows in the test split are byte-identical to a training window.",
+    "Seizure windows in the test split with no relative in training: 1 of 287. That is too few to measure sensitivity on unseen seizures.",
+    "The sample file on the site was picked as a clear example and most of it is training data. Its result says nothing about accuracy."
+  ]
+}
