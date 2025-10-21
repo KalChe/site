@@ -1,0 +1,18 @@
+{
+  "model": "braingate",
+  "synthetic": false,
+  "note": "One real axial T1 slice of a research volunteer, sub-01 of OpenNeuro ds000001 (Schonberg et al., 2012), public domain. It is slice 105 of 192, scaled to 8 bits and padded to a square. The volunteer has no AD, CN or MCI label, and the model was not trained on this dataset.",
+  "source": {
+    "what": "one real MRI slice of a research volunteer",
+    "name": "OpenNeuro ds000001",
+    "url": "https://openneuro.org/datasets/ds000001"
+  },
+  "files": [
+    {
+      "file": "braingate_sample.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "01e00007719c37d7daaafbb7534e5ae0bdc6ed6f56a72dc35a7c28157865dbd5"
+    }
+  ]
+}

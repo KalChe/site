@@ -85,6 +85,17 @@ const ModelPage = ({ title, modelId, codeUrl, children }) => {
 
       {manifest && <p>{children(manifest)}</p>}
 
+      {manifest?.limits?.length > 0 && (
+        <section aria-labelledby="model-limits">
+          <h2 id="model-limits">Limits</h2>
+          <ul>
+            {manifest.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="actions">
         <button type="button" onClick={handleDownloadClick} disabled={hasDownloaded}>
           {hasDownloaded ? 'Downloaded' : 'Download weights (.pt)'}
