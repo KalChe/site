@@ -238,6 +238,80 @@ progress {
   gap: 0.6rem 1.25rem;
 }
 
+/* a wide table scrolls in its own box */
+.scroll {
+  max-height: 24rem;
+  overflow: auto;
+  border-bottom: 1px solid var(--rule);
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.4rem 1rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--page);
+  color: var(--soft);
+  font-size: 0.88rem;
+  font-weight: normal;
+}
+
+/* one scored image per row, thumbnail on the left */
+.results {
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  display: flow-root;
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.results img {
+  float: left;
+  width: 6rem;
+  height: 6rem;
+  margin: 0.2rem 1rem 0.75rem 0;
+  border-radius: 4px;
+  background: #000;
+  object-fit: contain;
+}
+
+.results p {
+  margin: 0;
+}
+
+.bars div {
+  display: grid;
+  grid-template-columns: 3rem 1fr 4rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bars dd {
+  display: contents;
+  text-align: right;
+}
+
+.bar {
+  height: 0.55rem;
+  border-radius: 2px;
+  background: #0072b2;
+}
+
 svg {
   display: block;
   width: 100%;
