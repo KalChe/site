@@ -238,6 +238,49 @@ progress {
   gap: 0.6rem 1.25rem;
 }
 
+.choice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.choice,
+label[for$='progress'] {
+  font-weight: normal;
+}
+
+/* where a file is dropped, and the hugging face field */
+.drop,
+.hub {
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px dashed var(--edge);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.hub {
+  border-style: solid;
+  border-color: var(--rule);
+  background: none;
+}
+
+.over {
+  border-style: solid;
+  border-color: var(--ink);
+}
+
+.drop p,
+.hub p {
+  margin: 0.2rem 0 0.75rem;
+}
+
+.hub > :last-child,
+.drop > :last-child {
+  margin-bottom: 0;
+}
+
 /* a wide table scrolls in its own box */
 .scroll {
   max-height: 24rem;
