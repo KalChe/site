@@ -1,0 +1,3 @@
+# data files are stored byte for byte, with no line ending changes
+frontend/public/** -text
+frontend/src/evidence.json -text
