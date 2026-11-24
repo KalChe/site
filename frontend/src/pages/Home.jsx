@@ -1,102 +1,93 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Brain, Activity, Mic } from 'lucide-react';
-import FeedbackModal from '../components/FeedbackModal';
-import Hero from '../components/Hero';
-import About from '../components/About';
-import DownloadSection from '../components/DownloadSection';
-import { SHOW_DOWNLOAD_COUNTS } from '../config';
-import { fetchStats, totalRequests } from '../stats';
+import FeedbackForm from '../components/FeedbackForm';
 
-const ModelCard = ({ title, desc, path, delay, icon: Icon, theme }) => (
-  <Link to={path} className="block h-full group">
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.5 }}
-      whileHover={{ y: -4, boxShadow: '0 20px 40px -5px rgba(0,0,0,0.05)' }}
-      className="bg-surface rounded-2xl p-8 h-full flex flex-col justify-between shadow-soft border border-slate-100 transition-all duration-300"
-    >
-      <div>
-        <div className={`mb-6 p-4 rounded-full w-fit bg-${theme}/10 text-${theme}`}>
-          <Icon size={32} strokeWidth={1.5} />
-        </div>
-        <h3 className="text-2xl font-serif font-bold mb-3 text-primary">{title}</h3>
-        <p className="text-secondary/80 text-sm leading-relaxed mb-8">{desc}</p>
-      </div>
-      <div className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-all group-hover:gap-3">
-        <span>Open the model page</span> <ArrowRight size={16} className={`text-${theme}`} />
-      </div>
-    </motion.div>
-  </Link>
-);
+const MODELS = [
+  {
+    title: 'BrainGate',
+    path: '/braingate',
+    desc: 'Sorts single MRI slices into AD, MCI or CN with a graph attention network.',
+  },
+  {
+    title: 'NeuralGraph',
+    path: '/neuralgraph',
+    desc: 'Seizure detection on EEG windows with a 1D convolutional network.',
+  },
+];
+
+const STEPS = [
+  {
+    title: 'Get a model file.',
+    text:
+      'The Run page has a download link for the .onnx file of each model. It can also fetch an ' +
+      '.onnx file from a public Hugging Face repo.',
+  },
+  {
+    title: 'Load the model and your data.',
+    text:
+      'Drop the file on the Run page, or type the repo there. Then drop your data. NeuralGraph ' +
+      'takes one CSV file and BrainGate takes PNG or JPEG images.',
+  },
+  {
+    title: 'The model runs in the tab.',
+    text:
+      'The run starts once both are loaded. The results show on the page and can be saved as a ' +
+      'CSV file.',
+  },
+];
 
 const Home = () => {
-  const [requests, setRequests] = useState(0);
   const [showFeedback, setShowFeedback] = useState(false);
 
-  useEffect(() => {
-    fetchStats('/stats').then((stats) => setRequests(totalRequests(stats)));
-  }, []);
-
   return (
-    <div className="flex flex-col gap-24 pb-24">
-      <Hero />
+    <>
+      <h1>Research tools for MRI slices and EEG windows</h1>
+      <p className="lead">
+        The trained weights of BrainGate and NeuralGraph are free to download. Both models also run
+        in your browser tab on your own files.
+      </p>
+      <p>Research use only. Not for diagnosis.</p>
+      <p>
+        <Link to="/run" className="button">
+          Run a model in your browser
+        </Link>
+      </p>
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <ModelCard
-          title="BrainGate"
-          desc="Sorts single MRI slices into AD, MCI or CN with a graph attention network."
-          path="/braingate"
-          delay={0.2}
-          icon={Brain}
-          theme="braingate"
-        />
-        <ModelCard
-          title="EchoNet"
-          desc="Voice fatigue classifier, a multi-scale CNN with a transformer. Work in progress."
-          path="/echonet"
-          delay={0.4}
-          icon={Mic}
-          theme="echonet"
-        />
-        <ModelCard
-          title="NeuralGraph"
-          desc="Seizure detection on EEG windows with a 1D convolutional network."
-          path="/neuralgraph"
-          delay={0.6}
-          icon={Activity}
-          theme="neuralgraph"
-        />
+      <section aria-labelledby="models">
+        <h2 id="models">Models</h2>
+        <ul className="models">
+          {MODELS.map((model) => (
+            <li key={model.path}>
+              <Link to={model.path}>{model.title}</Link>
+              <span>{model.desc}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <About />
+      <section aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How a run works</h2>
+        <ol>
+          {STEPS.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <DownloadSection />
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
 
-      <section className="text-center pt-16 border-t border-secondary/10">
-        {SHOW_DOWNLOAD_COUNTS && (
-          <>
-            <div className="text-secondary/60 font-sans font-medium text-sm mb-4 tracking-wide">
-              Download requests
-            </div>
-            <div className="text-5xl md:text-6xl font-serif font-medium text-primary mb-12">
-              {requests.toLocaleString()}
-            </div>
-          </>
+        {showFeedback ? (
+          <FeedbackForm onClose={() => setShowFeedback(false)} />
+        ) : (
+          <button type="button" className="link" onClick={() => setShowFeedback(true)}>
+            Send feedback
+          </button>
         )}
-
-        <button
-          onClick={() => setShowFeedback(true)}
-          className="bg-primary text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-black transition-all hover:shadow-lg"
-        >
-          Send feedback
-        </button>
       </section>
-
-      {showFeedback && <FeedbackModal onClose={() => setShowFeedback(false)} />}
-    </div>
+    </>
   );
 };
 
