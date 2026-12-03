@@ -75,34 +75,5 @@
     "sample_slices": 4500,
     "accuracy_one_image": 0.8553333333333333,
     "accuracy_in_batches": 0.9486666666666667
-  },
-  "echonet": {
-    "sources": [
-      {
-        "file": "site/backend/static/echonet_weights_v1.0.pt",
-        "sha256": "7bf343c8b460065848e163505372728867e0802490098e493fe27de7cfd43e7e"
-      }
-    ],
-    "tensor_groups": [
-      "classifier",
-      "cnn_layers",
-      "cnn_to_transformer",
-      "contrastive_head",
-      "gender_adversarial",
-      "mel_transform",
-      "se_layers",
-      "transformer"
-    ],
-    "classes": 2,
-    "parameters": 4765762,
-    "transformer_layers": 4,
-    "sample_rate_hz": 16000,
-    "clip_seconds": 5.0,
-    "epoch": 109,
-    "test_accuracy": 0.8235294117647058,
-    "test_accuracy_fraction": [
-      14,
-      17
-    ]
   }
 }

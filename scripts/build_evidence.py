@@ -2,7 +2,6 @@ import argparse
 import hashlib
 import json
 import re
-from fractions import Fraction
 from pathlib import Path
 
 import numpy
@@ -27,8 +26,8 @@ def source(path: Path) -> dict:
 def learned_parameters(state: dict) -> int:
     total = 0
     for key, tensor in state.items():
-        # running statistics and the mel filter bank are not learned
-        if key.endswith(BUFFER_SUFFIXES) or key.startswith("mel_transform"):
+        # running statistics are not learned
+        if key.endswith(BUFFER_SUFFIXES):
             continue
         total += tensor.numel()
     return total
@@ -147,36 +146,6 @@ def braingate(weights: Path, log: Path, evaluation: Path) -> dict:
     }
 
 
-def echonet(weights: Path) -> dict:
-    checkpoint = torch.load(weights, map_location="cpu", weights_only=True)
-    state = checkpoint["model_state_dict"]
-    config = checkpoint["config"]
-
-    prefix = "transformer.transformer.layers."
-    layers = {
-        key[len(prefix) :].split(".")[0] for key in state if key.startswith(prefix)
-    }
-
-    # the smallest test set that can give exactly this accuracy
-    accuracy = checkpoint["test_acc"]
-    fraction = Fraction(accuracy).limit_denominator(1000)
-    pair = [fraction.numerator, fraction.denominator]
-    exact = pair[0] / pair[1] == accuracy
-
-    return {
-        "sources": [source(weights)],
-        "tensor_groups": sorted({key.split(".")[0] for key in state}),
-        "classes": class_count(state),
-        "parameters": learned_parameters(state),
-        "transformer_layers": len(layers),
-        "sample_rate_hz": config["sample_rate"],
-        "clip_seconds": config["duration"],
-        "epoch": checkpoint["epoch"],
-        "test_accuracy": accuracy,
-        "test_accuracy_fraction": pair if exact else None,
-    }
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--weights-dir", type=Path, default=SITE / "backend/static")
@@ -211,7 +180,6 @@ def main() -> None:
         "braingate": braingate(
             weights / "braingate_weights_v1.0.pt", args.mri_log, args.mri_eval
         ),
-        "echonet": echonet(weights / "echonet_weights_v1.0.pt"),
     }
 
     text = json.dumps(evidence, indent=2) + "\n"

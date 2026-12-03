@@ -7,7 +7,6 @@ export const MODELS = [
     manifest: '/models/braingate.json',
     samples: '/samples/braingate_samples.json',
   },
-  { id: 'echonet', name: 'EchoNet', reason: 'There is no browser export of EchoNet yet.' },
 ];
 
 // a static host may answer a missing file with html
@@ -22,14 +21,19 @@ async function fetchJson(path) {
   }
 }
 
+// one manifest, null when the site does not have it
+export function loadManifest(id) {
+  return fetchJson(MODELS.find((model) => model.id === id).manifest);
+}
+
 export function parityHolds(manifest) {
   return manifest.parity.cases > 0 && manifest.parity.max_abs_diff <= manifest.parity.tolerance;
 }
 
 function samplesOf(manifest, list) {
   if (manifest.sample) {
-    const { file, synthetic, note } = manifest.sample;
-    return [{ url: `/${file}`, name: file.split('/').pop(), synthetic, note }];
+    const { file, synthetic } = manifest.sample;
+    return [{ url: `/${file}`, name: file.split('/').pop(), synthetic }];
   }
 
   if (!list) return [];
@@ -38,13 +42,10 @@ function samplesOf(manifest, list) {
     url: `/samples/${item.file}`,
     name: item.file,
     synthetic: list.synthetic,
-    note: list.note,
   }));
 }
 
 async function loadModel(entry) {
-  if (!entry.manifest) return { ...entry, available: false };
-
   const manifest = await fetchJson(entry.manifest);
   if (!manifest) {
     return { ...entry, available: false, reason: 'Its export is not on this site.' };
