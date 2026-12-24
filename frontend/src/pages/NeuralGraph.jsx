@@ -21,7 +21,7 @@ export const summary = (manifest) => (
 
 const NeuralGraph = () => {
   return (
-    <ModelPage title="NeuralGraph" modelId="neuralgraph" codeUrl="https://github.com/KalChe/seizure-model">
+    <ModelPage title="NeuralGraph" modelId="neuralgraph" codeUrl="https://github.com/KalChe/neural_graph">
       {summary}
     </ModelPage>
   );

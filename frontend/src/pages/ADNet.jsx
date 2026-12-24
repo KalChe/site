@@ -31,7 +31,7 @@ const ADNet = () => {
       title="ADNet"
       modelId="adnet"
       downloadId="braingate"
-      codeUrl="https://github.com/KalChe/mri-model"
+      codeUrl="https://github.com/KalChe/ADNet"
     >
       {summary}
     </ModelPage>
