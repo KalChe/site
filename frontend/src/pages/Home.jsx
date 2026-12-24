@@ -4,8 +4,8 @@ import FeedbackForm from '../components/FeedbackForm';
 
 const MODELS = [
   {
-    title: 'BrainGate',
-    path: '/braingate',
+    title: 'ADNet',
+    path: '/adnet',
     desc: 'Sorts single MRI slices into AD, MCI or CN with a graph attention network.',
   },
   {
@@ -26,7 +26,7 @@ const STEPS = [
     title: 'Load the model and your data.',
     text:
       'Drop the file on the Run page, or type the repo there. Then drop your data. NeuralGraph ' +
-      'takes one CSV file and BrainGate takes PNG or JPEG images.',
+      'takes one CSV file and ADNet takes PNG or JPEG images.',
   },
   {
     title: 'The model runs in the tab.',
@@ -43,8 +43,8 @@ const Home = () => {
     <>
       <h1>Research tools for MRI slices and EEG windows</h1>
       <p className="lead">
-        The trained weights of BrainGate and NeuralGraph are free to download. Both models also run
-        in your browser tab on your own files.
+        The trained weights of ADNet and NeuralGraph are free to download. Both models also run in
+        your browser tab on your own files.
       </p>
       <p>Research use only. Not for diagnosis.</p>
       <p>

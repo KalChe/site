@@ -2,10 +2,10 @@
 export const MODELS = [
   { id: 'neuralgraph', name: 'NeuralGraph', manifest: '/models/neuralgraph.json' },
   {
-    id: 'braingate',
-    name: 'BrainGate',
-    manifest: '/models/braingate.json',
-    samples: '/samples/braingate_samples.json',
+    id: 'adnet',
+    name: 'ADNet',
+    manifest: '/models/adnet.json',
+    samples: '/samples/adnet_samples.json',
   },
 ];
 
@@ -32,8 +32,8 @@ export function parityHolds(manifest) {
 
 function samplesOf(manifest, list) {
   if (manifest.sample) {
-    const { file, synthetic } = manifest.sample;
-    return [{ url: `/${file}`, name: file.split('/').pop(), synthetic }];
+    const { file, source } = manifest.sample;
+    return [{ url: `/${file}`, name: file.split('/').pop(), source }];
   }
 
   if (!list) return [];
@@ -41,7 +41,7 @@ function samplesOf(manifest, list) {
   return list.files.map((item) => ({
     url: `/samples/${item.file}`,
     name: item.file,
-    synthetic: list.synthetic,
+    source: list.source,
   }));
 }
 

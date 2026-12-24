@@ -102,7 +102,8 @@
     "url": "https://physionet.org/content/chbmit/1.0.0/",
     "rows": 11233,
     "seizure_rows": 1434,
-    "source": "Downloaded from Kaggle on 2025-12-31 as archive.zip (dataset id 6283490, read from the download record of the zip)."
+    "source": "Kaggle dataset subirbiswas19/eeg-dataset (id 6283490), downloaded 2025-12-31. Its page says it was cut and scaled from the CHB-MIT Scalp EEG Database on PhysioNet.",
+    "license": "The Kaggle page says \"Other (specified in description)\" and the description names no license beyond the link to PhysioNet. PhysioNet releases CHB-MIT 1.0.0 under the Open Data Commons Attribution License v1.0."
   },
   "parity": {
     "cases": 25,

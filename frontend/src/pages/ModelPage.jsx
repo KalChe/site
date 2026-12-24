@@ -4,7 +4,8 @@ import API_BASE_URL from '../config';
 import { loadManifest } from '../run/models';
 
 // children builds the paragraph from the model's manifest
-const ModelPage = ({ title, modelId, codeUrl, children }) => {
+// downloadId is the name the download server knows the model by
+const ModelPage = ({ title, modelId, downloadId = modelId, codeUrl, children }) => {
   const [manifest, setManifest] = useState(null);
   const [hasDownloaded, setHasDownloaded] = useState(false);
   const [showForm, setShowForm] = useState(false);
@@ -37,7 +38,7 @@ const ModelPage = ({ title, modelId, codeUrl, children }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model_id: modelId,
+          model_id: downloadId,
           email: formData.email,
           use_case: formData.useCase,
         }),

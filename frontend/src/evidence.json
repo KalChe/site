@@ -41,7 +41,7 @@
     "found_without_copies": 52,
     "sensitivity_without_copies": 0.6933333333333334
   },
-  "braingate": {
+  "adnet": {
     "sources": [
       {
         "file": "site/backend/static/braingate_weights_v1.0.pt",

@@ -121,7 +121,7 @@ def validation_log(log: Path) -> tuple[dict[int, float], int]:
     return accuracy, slices
 
 
-def braingate(weights: Path, log: Path, evaluation: Path) -> dict:
+def adnet(weights: Path, log: Path, evaluation: Path) -> dict:
     state = torch.load(weights, map_location="cpu", weights_only=True)
     accuracy, slices = validation_log(log)
     best_epoch = max(accuracy, key=lambda epoch: accuracy[epoch])
@@ -177,7 +177,7 @@ def main() -> None:
             args.seizure_eval,
             args.seizure_released,
         ),
-        "braingate": braingate(
+        "adnet": adnet(
             weights / "braingate_weights_v1.0.pt", args.mri_log, args.mri_eval
         ),
     }

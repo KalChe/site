@@ -8,7 +8,7 @@ const Navbar = () => {
         <NavLink to="/" end>
           Neural Tools
         </NavLink>
-        <NavLink to="/braingate">BrainGate</NavLink>
+        <NavLink to="/adnet">ADNet</NavLink>
         <NavLink to="/neuralgraph">NeuralGraph</NavLink>
         <NavLink to="/run">Run</NavLink>
       </nav>

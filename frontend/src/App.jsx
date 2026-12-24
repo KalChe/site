@@ -1,8 +1,8 @@
 import React, { Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import BrainGate from './pages/BrainGate';
+import ADNet from './pages/ADNet';
 import NeuralGraph from './pages/NeuralGraph';
 
 // the runner brings onnxruntime, so it loads on its route
@@ -16,7 +16,9 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/braingate" element={<BrainGate />} />
+          <Route path="/adnet" element={<ADNet />} />
+          {/* the name of this model until 2026-12-24 */}
+          <Route path="/braingate" element={<Navigate to="/adnet" replace />} />
           <Route path="/neuralgraph" element={<NeuralGraph />} />
           <Route
             path="/run"

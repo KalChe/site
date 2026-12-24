@@ -19,12 +19,6 @@ const READ_BYTES = 1 << 20;
 
 const IDLE = { state: 'idle' };
 
-// one plain line beside a synthetic sample, by kind of data
-const SAMPLE_LABEL = {
-  'eeg-csv': 'Sample of made-up numbers, not a recording.',
-  'mri-image': 'Sample of made-up images, not brain scans.',
-};
-
 function modelLabel(model) {
   if (model.status !== 'verified') return 'unverified file';
 
@@ -419,7 +413,10 @@ const Run = () => {
 
             {chosen.samples.length > 0 && (
               <>
-                {chosen.samples[0].synthetic && <p>{SAMPLE_LABEL[manifest.kind]}</p>}
+                <p>
+                  Sample: {chosen.samples[0].source.what}, from{' '}
+                  <a href={chosen.samples[0].source.url}>{chosen.samples[0].source.name}</a>.
+                </p>
                 <ul>
                   {chosen.samples.map((sample) => (
                     <li key={sample.url}>
@@ -430,7 +427,7 @@ const Run = () => {
                   ))}
                 </ul>
                 <button type="button" onClick={loadSample}>
-                  Use the {chosen.samples[0].synthetic ? 'synthetic' : 'real'} sample
+                  Use the sample
                 </button>
               </>
             )}

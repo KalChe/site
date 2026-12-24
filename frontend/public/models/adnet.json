@@ -1,10 +1,10 @@
 {
-  "id": "braingate",
-  "name": "BrainGate",
+  "id": "adnet",
+  "name": "ADNet",
   "version": "1.0",
   "task": "Sorts one 2D brain MRI slice into Alzheimer's disease (AD), cognitively normal (CN) or mild cognitive impairment (MCI).",
   "kind": "mri-image",
-  "file": "braingate.onnx",
+  "file": "adnet.onnx",
   "bytes": 1188306,
   "sha256": "4272007cc06ae81339fc026c0cdf7b432607db871ccbc5eb71e764db3b6a8ca1",
   "exported_from": {
