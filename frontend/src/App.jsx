@@ -33,7 +33,7 @@ function App() {
       </main>
 
       <footer>
-        © Neural Tools · Research use only. Not for diagnosis. · <a href="https://github.com/KalChe/site">Code</a>
+        © Neural Tools · Research use only. · <a href="https://github.com/KalChe/site">Code</a>
       </footer>
     </Router>
   );

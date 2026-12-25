@@ -228,7 +228,7 @@
     }
   ],
   "limits": [
-    "Research use only. Not for diagnosis.",
+    "Research use only.",
     "The notebook validated in batches of 16 and normalized over the whole batch. This file normalizes each image on its own. On the same 4500 slices the accuracy is 0.8553 one image at a time and 0.9487 in batches of 16.",
     "The notebook split slices at random. With its split call on my file order, 79 of 79 subjects have slices on both sides, so the validation accuracy does not show how the model does on a new person.",
     "I could not rebuild the training split. The same call on my file order gives 0.9427 accuracy on 30819 slices in batches of 16, and the training log says 0.9388.",

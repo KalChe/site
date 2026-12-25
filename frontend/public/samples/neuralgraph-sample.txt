@@ -19,4 +19,3 @@ the windows before and after may not be from the same minutes.
 These rows were picked because they make a clear example. The model calls all
 34 right, but 29 of them, with all 14 seizure windows, are also in its training
 data. This says nothing about accuracy on new recordings. Research use only.
-Not for diagnosis.

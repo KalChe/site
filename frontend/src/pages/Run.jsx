@@ -435,7 +435,7 @@ const Run = () => {
 
           <section aria-labelledby="results-heading">
             <h2 id="results-heading">Results</h2>
-            <p className="hint">Research use only. Not for diagnosis.</p>
+            <p className="hint">Research use only.</p>
 
             <div aria-live="polite">
               {run.state === 'idle' && <p>{waitingFor}</p>}

@@ -175,7 +175,7 @@
     }
   ],
   "limits": [
-    "Research use only. Not for diagnosis.",
+    "Research use only.",
     "It labels a window as seizure or non-seizure.",
     "It only reads the layout of its training file: 36,864 numbers per window, already scaled. How that file was filtered and scaled from raw recordings is not in the repo, so a raw EDF file cannot be used.",
     "The training code cuts each row into 22 pieces of 1,675 values. The file itself shows a jump every 2,048 values, which is 18 segments. The 22 pieces are not EEG channels.",

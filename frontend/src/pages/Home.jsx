@@ -46,7 +46,7 @@ const Home = () => {
         The trained weights of ADNet and NeuralGraph are free to download. Both models also run in
         your browser tab on your own files.
       </p>
-      <p>Research use only. Not for diagnosis.</p>
+      <p>Research use only.</p>
       <p>
         <Link to="/run" className="button">
           Run a model in your browser
